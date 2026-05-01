@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  expenses     Expense[]
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  amount      Float
+  category    Category
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@index([date])
+}
+
+enum Category {
+  FOOD
+  TRANSPORT
+  SHOPPING
+  HEALTH
+  ENTERTAINMENT
+  UTILITIES
+  OTHER
+}

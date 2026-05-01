@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'IBM Plex Mono', monospace;
+  --font-serif: 'Cormorant Garamond', serif;
+
+  /* Primary: Electric Amber to Cream */
+  --color-primary-50: #fff4e5;
+  --color-primary-100: #ffe5b8;
+  --color-primary-200: #ffd68a;
+  --color-primary-300: #ffc880; /* primary */
+  --color-primary-400: #ffb955; /* primary-fixed-dim / surface-tint */
+  --color-primary-500: #f5a623; /* primary-container */
+  --color-primary-600: #d48b16;
+  --color-primary-700: #835500; /* inverse-primary */
+  --color-primary-800: #644000; /* on-primary-container */
+  --color-primary-900: #452b00; /* on-primary */
+
+  /* Surface: Espresso Brown to Cream */
+  --color-surface-50: #eee0d2; /* on-surface / inverse-surface */
+  --color-surface-100: #d7c3ae; /* on-surface-variant */
+  --color-surface-200: #9f8e7a; /* outline */
+  --color-surface-300: #524534; /* outline-variant */
+  --color-surface-400: #40382e; /* surface-bright */
+  --color-surface-500: #3c332a; /* surface-container-highest */
+  --color-surface-600: #302920; /* surface-container-high */
+  --color-surface-700: #251e16; /* surface-container */
+  --color-surface-800: #211a12; /* surface-container-low */
+  --color-surface-900: #19120a; /* surface / surface-dim */
+  --color-surface-950: #130d06; /* surface-container-lowest */
+
+  /* Force sharp corners */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  
+  /* Force flat elevation */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  --shadow-inner: none;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface-950);
+  color: var(--color-surface-50);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-700);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-600);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: none; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  /* Removed pulse-glow since entirely flat */
+}
+
+/* Glass effect utility (Replaced with Solid surface per design system) */
+.glass {
+  background: var(--color-surface-800);
+  border: 1px solid rgba(245, 166, 35, 0.3); /* Electric Amber 30% */
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface-800) 25%, var(--color-surface-700) 50%, var(--color-surface-800) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0px;
+}
